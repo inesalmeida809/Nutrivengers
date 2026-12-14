@@ -1,0 +1,170 @@
+
+/* Fundo da página */
+.info-produto-container {
+    min-height: 100vh;
+    width: 100%;
+    padding: 120px 20px 50px;
+
+    background-image: url("../assets/dashboard.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Cartão principal */
+.info-produto-card {
+    width: min(90%, 750px);
+    padding: 35px;
+
+    background: rgba(249, 228, 207, 0.96);
+    border: 2px solid rgba(167, 70, 50, 0.2);
+    border-radius: 30px;
+
+    box-shadow: 0 8px 25px rgba(65, 42, 20, 0.22);
+
+    font-family: 'Baloo 2', sans-serif;
+    color: #A74632;
+}
+
+/* Título */
+.produto-titulo {
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 22px;
+    line-height: 1.7;
+    color: #A74632;
+
+    margin-bottom: 30px;
+    overflow-wrap: anywhere;
+
+    filter: drop-shadow(2px 3px 1px rgba(65, 42, 20, 0.2));
+}
+
+/* Imagem */
+.produto-imagem-container {
+    width: 100%;
+    min-height: 250px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #FFF3E3;
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.produto-imagem {
+    width: 100%;
+    max-width: 280px;
+    height: 230px;
+    object-fit: contain;
+}
+
+/* Informações */
+.produto-informacoes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Cada informação */
+.produto-info-item {
+    background-color: rgba(245, 208, 170, 0.55);
+    border-radius: 18px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.produto-info-item span {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #987451;
+    margin-bottom: 8px;
+}
+
+.produto-info-item p {
+    font-size: 17px;
+    font-weight: 600;
+    color: #A74632;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Ingredientes ocupam a largura toda */
+.ingredientes-item {
+    grid-column: 1 / -1;
+}
+
+/* Nutri-Score */
+.nutriscore-grade {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 20px;
+    background-color: #717139;
+    color: #FFF3E3 !important;
+    font-weight: 800;
+}
+
+/* Estados do Nutri-Score */
+.grade-a {
+    background-color: #39834A;
+}
+
+.grade-b {
+    background-color: #85A94A;
+}
+
+.grade-c {
+    background-color: #E5C34D;
+    color: #543C20 !important;
+}
+
+.grade-d {
+    background-color: #D98A3C;
+}
+
+.grade-e {
+    background-color: #A74632;
+}
+
+/* Carregamento e erros */
+.estado-produto {
+    background-color: #F9E4CF;
+    color: #A74632;
+    padding: 25px;
+    border-radius: 20px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .info-produto-container {
+        padding: 90px 12px 30px;
+    }
+
+    .info-produto-card {
+        width: 100%;
+        padding: 22px;
+    }
+
+    .produto-titulo {
+        font-size: 15px;
+    }
+
+    .produto-informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .ingredientes-item {
+        grid-column: auto;
+    }
+}
