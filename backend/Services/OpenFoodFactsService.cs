@@ -230,7 +230,7 @@ public class OpenFoodFactsService
             $"&page={pagina}" +
             $"&page_size={ProdutosPorPagina}" +
             $"&langs=pt,en" +
-            "&fields=code,product_name,product_name_pt,brands,quantity,categories_tags,countries_tags,image_front_url,image_url,image_small_url";
+            "&fields=code,product_name,product_name_pt,brands,quantity,categories_tags,countries_tags,image_front_url,image_url,image_small_url,nutriscore_grade";
 
         using var resposta = await _httpClient.GetAsync(
             url,

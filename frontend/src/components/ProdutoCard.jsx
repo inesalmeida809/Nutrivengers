@@ -1,4 +1,3 @@
-
 import "./ProdutoCard.css";
 
 import laticinios from "../assets/produtos/laticineos.png";
@@ -33,7 +32,7 @@ const imagensCategorias = {
   "en:condiments": condimentos,
   "en:eggs-and-their-products": ovos,
   "en:spreads": pastas,
-  "en:bread": paes
+  "en:bread": paes,
 };
 
 const nomesCategorias = {
@@ -51,7 +50,7 @@ const nomesCategorias = {
   "en:condiments": "Condimentos",
   "en:eggs-and-their-products": "Ovos",
   "en:spreads": "Cremes para barrar",
-  "en:bread": "Padaria"
+  "en:bread": "Padaria",
 };
 
 function obterImagemCategoria(produto) {
@@ -80,9 +79,7 @@ function obterNomeCategoria(produto) {
 
 function ProdutoCard({ produto, onClick }) {
   const imagem =
-    produto.image_front_url ||
-    produto.image_url ||
-    produto.image_small_url;
+    produto.image_front_url || produto.image_url || produto.image_small_url;
 
   const imagemFinal = imagem || obterImagemCategoria(produto);
 
@@ -92,22 +89,23 @@ function ProdutoCard({ produto, onClick }) {
     produto.generic_name_pt ||
     "Produto sem nome";
 
-   if (nome.toLowerCase().includes("manteiga")) {
-  console.log("PRODUTO:", nome);
-  console.log("CATEGORIAS:", produto.categories_tags);
-  console.log("IMAGEM:", {
-    front: produto.image_front_url,
-    normal: produto.image_url,
-    pequena: produto.image_small_url
-  });
-}
-    
+  if (nome.toLowerCase().includes("manteiga")) {
+    console.log("PRODUTO:", nome);
+    console.log("CATEGORIAS:", produto.categories_tags);
+    console.log("IMAGEM:", {
+      front: produto.image_front_url,
+      normal: produto.image_url,
+      pequena: produto.image_small_url,
+    });
+  }
 
   const marca = Array.isArray(produto.brands)
     ? produto.brands.join(", ")
     : produto.brands || "Marca desconhecida";
 
   const categoria = obterNomeCategoria(produto);
+
+  const nutriscore = produto.nutriscore_grade?.toLowerCase() || null;
 
   return (
     <article
@@ -124,15 +122,17 @@ function ProdutoCard({ produto, onClick }) {
       </div>
 
       <div className="produto-card-info">
+        
         <span className="produto-card-marca">{marca}</span>
 
-        <span className="produto-card-categoria">
-          {categoria}
-        </span>
 
         <h3>{nome}</h3>
 
-        <p>{produto.quantity || "Quantidade não indicada"}</p>
+        {nutriscore && ["a", "b", "c", "d", "e"].includes(nutriscore) && (
+          <div className={`nutriscore nutriscore-${nutriscore}`}>
+             {nutriscore.toUpperCase()}
+          </div>
+        )}
       </div>
     </article>
   );

@@ -64,3 +64,35 @@
   font-size: 9px;
   font-weight: 600;
 }
+
+.nutriscore {
+    display: inline-block;
+    padding: 3px 9px;
+    margin-top: 5px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+}
+
+.nutriscore-a {
+    background-color: #038141;
+}
+
+.nutriscore-b {
+    background-color: #85BB2F;
+}
+
+.nutriscore-c {
+    background-color: #FECB02;
+    color: #594735;
+}
+
+.nutriscore-d {
+    background-color: #EE8100;
+}
+
+.nutriscore-e {
+    background-color: #E63E11;
+}
